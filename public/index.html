@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name | Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container">
+      <div class="logo">&lt;Dev /&gt;</div>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1>Hi, I'm Your Name 👋</h1>
+    <p>Web Developer | Building responsive and full stack web applications</p>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <p class="about-text">
+        I am a web development intern learning HTML, CSS, JavaScript, Node.js and databases.
+        I enjoy turning ideas into clean, responsive and working web applications.
+        Replace this text with your own short introduction.
+      </p>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" style="background:#fff">
+    <div class="container">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill">HTML5</div>
+        <div class="skill">CSS3</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Node.js</div>
+        <div class="skill">Express</div>
+        <div class="skill">SQLite</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="container">
+      <h2>Projects</h2>
+
+      <div class="card project-desc">
+        <h3>Library Management System</h3>
+        <p class="muted">
+          A full stack web application to manage books, issue and return them to members,
+          and track overdue books.
+        </p>
+        <ul>
+          <li>Responsive interface</li>
+          <li>Database integration (SQLite)</li>
+          <li>CRUD operations (Create, Read, Update, Delete)</li>
+          <li>Search and validation</li>
+        </ul>
+      </div>
+
+      <!-- Dashboard numbers -->
+      <div class="stats">
+        <div class="stat"><div class="num" id="statTitles">0</div><div class="label">Total Titles</div></div>
+        <div class="stat green"><div class="num" id="statCopies">0</div><div class="label">Total Copies</div></div>
+        <div class="stat orange"><div class="num" id="statIssued">0</div><div class="label">Currently Issued</div></div>
+        <div class="stat red"><div class="num" id="statOverdue">0</div><div class="label">Overdue</div></div>
+      </div>
+
+      <!-- Add / Edit book -->
+      <div class="card">
+        <h3>Add / Edit Book</h3>
+        <form id="bookForm" class="form-grid" novalidate>
+          <div>
+            <label for="bTitle">Title *</label>
+            <input id="bTitle" required minlength="2" maxlength="150" placeholder="e.g. Wings of Fire">
+          </div>
+          <div>
+            <label for="bAuthor">Author *</label>
+            <input id="bAuthor" required minlength="2" maxlength="100" placeholder="e.g. A.P.J. Abdul Kalam">
+          </div>
+          <div>
+            <label for="bIsbn">ISBN</label>
+            <input id="bIsbn" maxlength="17" pattern="[0-9Xx\-]{10,17}" placeholder="10 or 13 digits">
+          </div>
+          <div>
+            <label for="bCategory">Category *</label>
+            <select id="bCategory" required>
+              <option>Fiction</option>
+              <option>Science</option>
+              <option>Technology</option>
+              <option>History</option>
+              <option>Biography</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="bCopies">Copies *</label>
+            <input id="bCopies" type="number" min="1" max="1000" value="1" required>
+          </div>
+          <div class="actions">
+            <button class="btn green" id="bookSubmit" type="submit">Add Book</button>
+            <button class="btn gray" id="bookCancel" type="button">Cancel</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Book list with search -->
+      <div class="card">
+        <div class="toolbar">
+          <h3>All Books</h3>
+          <input id="searchBox" placeholder="🔍 Search title, author or category">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th><th>Author</th><th>Category</th><th>ISBN</th>
+                <th>Copies</th><th>Available</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="booksBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Issue a book -->
+      <div class="card">
+        <h3>Issue a Book</h3>
+        <form id="issueForm" class="form-grid" novalidate>
+          <div>
+            <label for="iBook">Book *</label>
+            <select id="iBook" required></select>
+          </div>
+          <div>
+            <label for="iMember">Member Name *</label>
+            <input id="iMember" required minlength="2" maxlength="100" placeholder="e.g. Rahul Patil">
+          </div>
+          <div>
+            <label for="iDays">Days to keep *</label>
+            <input id="iDays" type="number" min="1" max="60" value="14" required>
+          </div>
+          <div>
+            <button class="btn" type="submit">Issue Book</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Issued list -->
+      <div class="card">
+        <h3>Currently Issued Books</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Book</th><th>Member</th><th>Issued On</th><th>Due Date</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="issuedBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background:#fff">
+    <div class="container" style="max-width:640px">
+      <h2>Contact Me</h2>
+      <form id="contactForm" class="card form-grid" novalidate>
+        <div class="full">
+          <label for="cName">Name *</label>
+          <input id="cName" required minlength="2" maxlength="100">
+        </div>
+        <div class="full">
+          <label for="cEmail">Email *</label>
+          <input id="cEmail" type="email" required maxlength="150">
+        </div>
+        <div class="full">
+          <label for="cMessage">Message *</label>
+          <textarea id="cMessage" required minlength="10" maxlength="1000"></textarea>
+        </div>
+        <div class="full">
+          <button class="btn" type="submit">Send Message</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>© 2026 Your Name. Built as an internship project.</footer>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
